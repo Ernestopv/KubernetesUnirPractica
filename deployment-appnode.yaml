@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+# kind: Deployment
+kind : ReplicaSet
+metadata:
+  name: appnode
+  namespace: actividad-grupal
+  labels:
+    app: appnode
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: appnode
+  template:
+    metadata:
+      labels:
+        app: appnode
+    spec:
+      containers:
+      - name: node-server
+        image: ernestoprada/act2-catalinaguerrero-app-nodejs:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: DB_URL
+          value: "mongodb://admin:password@mongodb.actividad-grupal.svc.cluster.local:27017"

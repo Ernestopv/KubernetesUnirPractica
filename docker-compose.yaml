@@ -1,0 +1,43 @@
+
+services:
+
+  #WEB Service (NodeJS)
+  app-nodejs:
+    build: ./app
+    container_name: app-nodejs
+    depends_on:
+      mongodb:
+        condition: service_started
+    ports:
+      - 3000:3000
+    networks:
+      - lanUNIR
+    environment:
+      - DB_URL=${DB_URL}
+    restart: always
+
+  #DB Service (MongoDB)
+  mongodb:
+    build: ./db
+    image: mongodb:latest
+    container_name: mongodb
+    ports:
+      - 27017:27017
+    networks:
+      - lanUNIR
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
+    volumes:
+      - mongo-data:/data/db
+    restart: always
+
+#Docker volumes (MongoDB)
+volumes:
+  mongo-data:
+    driver: local
+
+#Docker Networks
+networks:
+  lanUNIR:
+    name: lanUNIR

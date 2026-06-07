@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: appnode
+  namespace: actividad-grupal
+  labels:
+    app: appnode
+spec:
+  selector:
+    app: appnode
+  ports:
+  - protocol: TCP
+    port: 30000
+    targetPort: 3000
+  type: LoadBalancer
+    

@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb
+  namespace: actividad-grupal
+spec:
+  selector:
+    matchLabels:
+      app: mongodb
+  template:
+    metadata:
+      labels:
+        app: mongodb
+    spec:
+      containers:
+        - name: mongo
+          image: mongo:6.0.2-focal
+          ports:
+            - containerPort: 27017
+          volumeMounts:
+            - name: storage
+              mountPath: /data/db
+          env:
+            - name: MONGO_INITDB_ROOT_USERNAME
+              value: "admin"
+            - name: MONGO_INITDB_ROOT_PASSWORD
+              value: "password"
+      volumes:
+          # estas son las lineas para el Persistent a nivel nodo
+        # - name: storage
+        #   hostPath:
+        #     path: /data/mongo # ruta para el nodo de Kubernetes 
+        #     type: DirectoryOrCreate
+        # estas son las lineas para el PersistentVolumeClaim
+        - name: storage
+          persistentVolumeClaim:
+            claimName: mongo-pvc
